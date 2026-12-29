@@ -1,0 +1,107 @@
+[
+ {
+  "word": "addon",
+  "also": [
+   "addon",
+   "addons"
+  ],
+  "text": "A folder of your own beside the game's files. Mods go there, so that the game itself stays as it is."
+ },
+ {
+  "word": "vpk",
+  "also": [
+   "vpk"
+  ],
+  "text": "One file that holds many game files, like a zip. A Deadlock mod is usually one VPK."
+ },
+ {
+  "word": "compile",
+  "also": [
+   "compile",
+   "compiler",
+   "compiled"
+  ],
+  "text": "Turning your pictures and models into the form that the game reads. The studio does it when it builds the mod."
+ },
+ {
+  "word": "decompile",
+  "also": [
+   "decompile",
+   "unpack",
+   "unpacked"
+  ],
+  "text": "The way back: turning a finished game file into one that you can change."
+ },
+ {
+  "word": "dmx",
+  "also": [
+   "dmx"
+  ],
+  "text": "A file with the shape of a 3D model or its movement, made for Valve's tools. Blender can write it with an add-on."
+ },
+ {
+  "word": "vmdl",
+  "also": [
+   "vmdl"
+  ],
+  "text": "The description of a model: which shape, which materials and which animations belong together."
+ },
+ {
+  "word": "modeldoc",
+  "also": [
+   "modeldoc"
+  ],
+  "text": "Valve's own program for putting models together. The studio does that for you, so you rarely need it."
+ },
+ {
+  "word": "proxy cloth",
+  "also": [
+   "proxy cloth",
+   "proxy mesh"
+  ],
+  "text": "A simple, hidden shape that swings in place of the real cloth. The real cloth follows it."
+ },
+ {
+  "word": "animgraph",
+  "also": [
+   "animgraph"
+  ],
+  "text": "The plan that says which animation a hero plays when, such as running into jumping."
+ },
+ {
+  "word": "csdk",
+  "also": [
+   "csdk"
+  ],
+  "text": "Valve's compiler and tools, put together by the community for Deadlock. The studio uses its compiler."
+ },
+ {
+  "word": "material",
+  "also": [
+   "material"
+  ],
+  "text": "What a surface looks like: its colour picture, bumps, shine and glow."
+ },
+ {
+  "word": "bone",
+  "also": [
+   "bones",
+   "skeleton"
+  ],
+  "text": "The joints inside a model. They move, and the body follows them."
+ },
+ {
+  "word": "hud",
+  "also": [
+   "hud"
+  ],
+  "text": "Everything drawn on your screen while you play: health bar, crosshair, minimap."
+ },
+ {
+  "word": "sandbox",
+  "also": [
+   "sandbox"
+  ],
+  "text": "Deadlock's practice map. It runs on your own PC and nobody else is there."
+ }
+]

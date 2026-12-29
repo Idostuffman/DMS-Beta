@@ -1,0 +1,7 @@
+# What the installer ships: exactly the versions the studio was tested with
+PySide6_Essentials==6.12.1
+PySide6_Addons==6.12.1
+shiboken6==6.12.1
+numpy==2.5.5
+pillow==13.0.0
+PyOpenGL==4.0.0

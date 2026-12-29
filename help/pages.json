@@ -1,0 +1,387 @@
+{
+ "start": {
+  "title": "What do you want to make?",
+  "what": "It asks what you want to make, then opens the right page and shows the steps there.",
+  "need": "Nothing.",
+  "how": [
+   "Click a card. The ones marked Easy are a good first mod.",
+   "Pick the hero it is for.",
+   "Or click one of your mods on the right to go on with it."
+  ],
+  "works": "The main window shows the steps for your goal above the page.",
+  "wrong": [
+   "not_there"
+  ]
+ },
+ "setup": {
+  "title": "Setup",
+  "what": "It looks for the programs the studio needs and says what is missing.",
+  "need": "Deadlock, installed through Steam. The CSDK turns your changes into files the game reads. Most 3D files, such as FBX, OBJ and .blend, also need Blender. A plain GLB doesn't.",
+  "how": [
+   "Look at the list. A green line is fine.",
+   "For a red line, \"Get it\" shows how to get the program, and \"I have it already\" lets you choose its folder. The studio looks again when you come back to this window.",
+   "Press Continue."
+  ],
+  "works": "Deadlock and the CSDK are both green.",
+  "wrong": [
+   "protected",
+   "newer_blend"
+  ]
+ },
+ "skins": {
+  "title": "Skins",
+  "what": "It gives a part of the hero another colour or another picture.",
+  "need": "A hero, chosen on the left.",
+  "how": [
+   "Click the part on the hero, or pick it in the list.",
+   "Press \"Pick a colour\" to paint it in one colour, or move the sliders below.",
+   "For a picture of your own, press \"Use my own picture\". \"Paint on it\" opens the picture in your paint program."
+  ],
+  "works": "The hero in the middle changes at once, and the change is listed below it. Press \"Try it\". Deadlock starts in the Sandbox with your hero.",
+  "wrong": [
+   "red",
+   "hidden_mod",
+   "not_there"
+  ]
+ },
+ "models": {
+  "title": "Body and clothes",
+  "what": "It hides, moves or replaces single parts, or the whole body. Hats and other accessories are here too.",
+  "need": "A hero. For a whole new body also a 3D model: GLB, FBX, OBJ, BLEND, STL or PLY. All but a plain GLB need Blender.",
+  "how": [
+   "Click any part of the hero. Its tools appear on the right.",
+   "Hide it, move it or put a picture on it. On a model of your own you can also tick \"This part swings\" for cloth.",
+   "For a new body, drop your model on the window or open \"A whole new model\"."
+  ],
+  "works": "You see the new part on the hero. Press Play to see it move. Press \"Try it\". Deadlock starts in the Sandbox with your hero.",
+  "wrong": [
+   "red",
+   "apose",
+   "cloth_still",
+   "cloth_clips",
+   "newer_blend"
+  ]
+ },
+ "animations": {
+  "title": "Animations",
+  "what": "It changes how the hero moves.",
+  "need": "A hero.",
+  "how": [
+   "Click an animation to watch it.",
+   "Press \"Edit this animation\" to pose it yourself, or \"Replace with\" to take another one.",
+   "Is the one you want not in the list? Tick \"Show all\", or search for it."
+  ],
+  "works": "The hero does the new movement in the middle. Press \"Try it\". Deadlock starts in the Sandbox with your hero.",
+  "wrong": [
+   "apose",
+   "not_there"
+  ]
+ },
+ "effects": {
+  "title": "Effects",
+  "what": "It changes the colour, size, speed and amount of the effects of abilities and guns.",
+  "need": "A hero. The effects themselves only play in the game.",
+  "how": [
+   "Pick an ability in the list, or open it for its single effects.",
+   "Pick a colour, or move the sliders."
+  ],
+  "works": "The small colour fields show the new colours. Press \"Try it\". Deadlock starts in the Sandbox with your hero. Use the ability there.",
+  "wrong": [
+   "not_there",
+   "hidden_mod"
+  ]
+ },
+ "sounds": {
+  "title": "Sounds",
+  "what": "It replaces voice lines, guns, abilities, music and other sounds.",
+  "need": "A sound file of your own, such as MP3, WAV or OGG.",
+  "how": [
+   "Search for the sound and click it to hear it.",
+   "Drop your file on the line, or press Replace.",
+   "Cut it or change its volume below."
+  ],
+  "works": "Click the line again: you hear your own sound. Press \"Try it\". Deadlock starts in the Sandbox with your hero.",
+  "wrong": [
+   "not_there",
+   "hidden_mod"
+  ]
+ },
+ "pictures": {
+  "title": "Icons and portraits",
+  "what": "It changes the hero's pictures in the menus and any other picture of the game.",
+  "need": "A picture of your own, or a paint program.",
+  "how": [
+   "Choose the kind of picture at the top, then the picture.",
+   "Press Replace for a picture of your own, or \"Get a template\" to paint one in the right size."
+  ],
+  "works": "The list shows your picture. In the game you find it in the menu where the old one was.",
+  "wrong": [
+   "not_there",
+   "hidden_mod"
+  ]
+ },
+ "taunts": {
+  "title": "Taunts",
+  "what": "It puts moves of your own on the game's wheel.",
+  "need": "A taunt. The Animation Editor makes one, also from ready-made moves.",
+  "how": [
+   "Press \"Open the Animation Editor\" and make a taunt, then save it.",
+   "\"Include my taunts\" has to be ticked. The studio does that when you save one.",
+   "In the game, hold Ping, move to Taunts and pick yours. The very first time, open the wheel twice."
+  ],
+  "works": "The hero does the move in the Sandbox. Taunts don't work on Valve's servers.",
+  "wrong": [
+   "not_there"
+  ]
+ },
+ "files": {
+  "title": "Add another mod",
+  "what": "It puts a finished mod file into yours.",
+  "need": "A .vpk file. Ask its maker before you share a mod with it inside, and name them.",
+  "how": [
+   "Press \"Add a mod file\", or drop the file on the window.",
+   "Go on with your own changes. They always win over the added mod."
+  ],
+  "works": "The file is in the list of changes below the hero.",
+  "wrong": [
+   "not_there",
+   "protected"
+  ]
+ },
+ "library": {
+  "title": "Mod Library",
+  "what": "It lists the mods in Deadlock, turns them on and off, and shows which one wins.",
+  "need": "Deadlock. With Deadlock Mod Manager on your PC, that program looks after the mods.",
+  "how": [
+   "Use the switch beside a mod.",
+   "When two mods change the same thing, choose which one wins.",
+   "After a game update, press \"Renew\" beside your own mod if it is there."
+  ],
+  "works": "Start Deadlock again. It reads mods only while it starts.",
+  "wrong": [
+   "not_there",
+   "hidden_mod",
+   "unrecognized"
+  ]
+ },
+ "accessories": {
+  "title": "Accessories",
+  "what": "It puts hats, glasses, wings and other things on a hero.",
+  "need": "A hero, and a thing to wear: from a Source game on this PC, or a model of your own.",
+  "how": [
+   "Pick a thing and drag it onto the hero.",
+   "Click it on the hero, then use Move, Turn or Size.",
+   "If it is someone else's model, ask before you share it, and name them."
+  ],
+  "works": "Press Play: it moves along with the head or the back.",
+  "wrong": [
+   "red",
+   "newer_blend"
+  ]
+ },
+ "games": {
+  "title": "Bring in from other games",
+  "what": "It takes things, sounds, animations and pictures from other Source games on your PC. Those games are only read.",
+  "need": "The other game, installed. Or a folder with files you downloaded.",
+  "how": [
+   "Choose the game and the kind of thing at the top.",
+   "Click one to look at it or hear it.",
+   "Press \"Use it\"."
+  ],
+  "works": "It is in the list of changes. The files belong to their makers, so ask before you share them.",
+  "wrong": [
+   "red",
+   "apose"
+  ]
+ },
+ "blender": {
+  "title": "Blender",
+  "what": "It opens the hero in Blender. What you save there comes back by itself.",
+  "need": "Blender 4.0 or newer, chosen in the setup.",
+  "how": [
+   "Choose what you want to change and press the button. Blender opens.",
+   "Change it there and save with Ctrl+S. Keep the names of the bones.",
+   "The studio notices the save and shows what came back."
+  ],
+  "works": "The hero in the studio shows your change after you saved.",
+  "wrong": [
+   "newer_blend",
+   "apose",
+   "red"
+  ]
+ },
+ "format": {
+  "title": "For another program",
+  "what": "It saves the hero as FBX, GLB or SMD for Maya, Cascadeur, Unity and others.",
+  "need": "A hero. FBX needs Blender on your PC.",
+  "how": [
+   "Choose the format and what goes along.",
+   "Press Save.",
+   "When you have changed it, drop the file on the studio's window."
+  ],
+  "works": "The file opens in the other program with its bones.",
+  "wrong": [
+   "newer_blend",
+   "apose"
+  ]
+ },
+ "copy_look": {
+  "title": "Copy look to another hero",
+  "what": "It takes colours, accessories and pictures over to another hero.",
+  "need": "A mod with at least one change for this hero.",
+  "how": [
+   "Tick the heroes that should get the look.",
+   "Untick what should stay behind.",
+   "Press Copy."
+  ],
+  "works": "The line at the bottom says who has the look now. Pick that hero on the left to see it.",
+  "wrong": [
+   "red"
+  ]
+ },
+ "take": {
+  "title": "Take changes from another project",
+  "what": "It brings in what somebody else changed in a project of the studio.",
+  "need": "The project zip of the other person.",
+  "how": [
+   "Choose the zip.",
+   "Where both of you changed the same thing, choose one.",
+   "Press \"Take them\"."
+  ],
+  "works": "The changes are in your list, and the line at the bottom says how many were taken.",
+  "wrong": [
+   "source_missing"
+  ]
+ },
+ "hud": {
+  "title": "HUD",
+  "what": "It changes the screen of the game: health bar, crosshair, minimap, colours and fonts.",
+  "need": "Deadlock. The studio draws the HUD from your own game files.",
+  "how": [
+   "Drag a part to another place, or pick it in the list.",
+   "Change its size or colour, or hide it.",
+   "For the crosshair, choose a picture of your own."
+  ],
+  "works": "The drawing in the window changes at once. Press \"Try it\". Deadlock starts in the Sandbox with your hero.",
+  "wrong": [
+   "hud_update",
+   "not_there"
+  ]
+ },
+ "world": {
+  "title": "Map: colours, sky and posters",
+  "what": "It changes brightness, warmth, glow and sky of the maps, and the posters.",
+  "need": "Nothing.",
+  "how": [
+   "Move the sliders.",
+   "Choose another sky, or a wide picture of your own.",
+   "Press \"Posters and signs\" for those."
+  ],
+  "works": "Press \"Try it\". Deadlock starts in the Sandbox with your hero. The light is for all maps together.",
+  "wrong": [
+   "not_there"
+  ]
+ },
+ "map_light": {
+  "title": "Light of the map",
+  "what": "It changes the built-in light of the Sandbox and the Hideout, on this PC only.",
+  "need": "Some room on the disk, as it makes a changed copy of the map.",
+  "how": [
+   "Choose the Sandbox or the Hideout.",
+   "Move the sliders and look at the picture.",
+   "Press \"Put into Deadlock\"."
+  ],
+  "works": "Start that map: it has your light. \"Take out\" brings the old one back.",
+  "wrong": [
+   "matchmaking"
+  ]
+ },
+ "photo": {
+  "title": "Photo studio",
+  "what": "It makes pictures and short films of your mod.",
+  "need": "A hero with your changes.",
+  "how": [
+   "Choose background, light and pose.",
+   "Turn the hero with the mouse.",
+   "Press \"Save photo\", or \"Use for sharing\"."
+  ],
+  "works": "The picture is where you saved it.",
+  "wrong": []
+ },
+ "publish": {
+  "title": "Share on a mod site",
+  "what": "It makes a folder with your mod, pictures and a description.",
+  "need": "A finished mod and at least one picture. If you used other people's work, ask them first and name them.",
+  "how": [
+   "Fill in the name and what the mod does.",
+   "Name everybody whose work is in it.",
+   "Press \"Make the package\" and upload the files yourself."
+  ],
+  "works": "The studio opens the folder. Nothing is uploaded by itself.",
+  "wrong": [
+   "wrong_hero",
+   "not_there"
+  ]
+ },
+ "build": {
+  "title": "Making the mod",
+  "what": "The game's compiler turns your changes into files that Deadlock reads.",
+  "need": "Deadlock and the CSDK, found by the setup.",
+  "how": [
+   "Wait until it says that it is done.",
+   "If something failed, read the text: it names the place and what to do.",
+   "\"Show the full log\" has everything the compiler said."
+  ],
+  "works": "It says the mod is ready, or that it is in Deadlock.",
+  "wrong": [
+   "source_missing",
+   "dmx",
+   "protected",
+   "red"
+  ]
+ },
+ "hand": {
+  "title": "Give it to Deadlock Mod Manager",
+  "what": "Your mod is a checked zip now. Deadlock Mod Manager puts it into the game.",
+  "need": "Deadlock Mod Manager.",
+  "how": [
+   "Press \"Show the file\".",
+   "In Deadlock Mod Manager open Mods Library and choose Add Local Mod. Pick the zip.",
+   "Turn the mod on there, then start the game."
+  ],
+  "works": "The mod is in its list and turned on. For a new version use \"Replace\" on the mod's page there.",
+  "wrong": [
+   "wrong_hero",
+   "unrecognized",
+   "not_there"
+  ]
+ },
+ "settings": {
+  "title": "Settings",
+  "what": "It holds the folders, the number of your mod and the working files.",
+  "need": "Nothing.",
+  "how": [
+   "\"Check My Setup\" shows what is missing.",
+   "Of two mods that change the same file, the one with the lower number wins.",
+   "\"Clear Now\" makes room. Your mods and imports stay."
+  ],
+  "works": "The marks beside the folders are green.",
+  "wrong": [
+   "protected"
+  ]
+ },
+ "editor": {
+  "title": "Animation Editor",
+  "what": "It poses and animates a hero, for a taunt or to replace an animation.",
+  "need": "Nothing. A hero is there already.",
+  "how": [
+   "Click a ready pose on the right, or click a joint and turn it.",
+   "Go to another place in the timeline and pose again. The studio fills in the way between.",
+   "Press Play to watch it, then save with the yellow button."
+  ],
+  "works": "The hero does your movement when you press Play.",
+  "wrong": [
+   "apose"
+  ]
+ }
+}

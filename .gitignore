@@ -1,0 +1,36 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime tools & caches
+tools/bin/
+tools/cache/
+
+# Generated mod & release outputs
+content/
+dist/
+release/downloads/
+release/out/
+
+# User projects, imports & personal config
+projects/
+imports/
+taunts_manifest.json
+
+# Backups, logs & temporary files
+*.bak
+*.damaged
+*.orig
+*.tmp
+*.log
+*.lock
+
+# Editor and OS 
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

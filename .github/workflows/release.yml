@@ -1,0 +1,91 @@
+name: Build Windows Installer
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Publish a GitHub Release (only on tag pushes or manual opt-in)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+
+      - name: Download Python 3.12.10 embeddable runtime and pinned wheels
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path release/downloads/wheels | Out-Null
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip" `
+            -OutFile "release/downloads/python-3.12.10-embed-amd64.zip"
+          python -m pip install --upgrade pip
+          python -m pip download --only-binary=:all: --no-deps `
+            -r requirements-lock.txt -d release/downloads/wheels
+
+      - name: Download Source2Viewer-CLI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dest = "tools/bin/Source2Viewer-CLI"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/ValveResourceFormat/ValveResourceFormat/releases/latest" `
+            -Headers @{ "User-Agent" = "DeadlockModdingStudio-CI" }
+          $asset = $rel.assets | Where-Object { $_.name -match "cli.*windows.*x64.*\.zip$" } | Select-Object -First 1
+          if (-not $asset) { throw "Could not find Source2Viewer-CLI windows-x64 zip in latest release" }
+          $zip = "$env:TEMP\s2v-cli.zip"
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          if (-not (Test-Path "$dest/THIRD_PARTY_NOTICES.txt")) {
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ValveResourceFormat/ValveResourceFormat/master/LICENSE" `
+              -OutFile "$dest/THIRD_PARTY_NOTICES.txt"
+          }
+
+      - name: Ensure Inno Setup 7 is installed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $iscc = Get-ChildItem -Path "$env:LOCALAPPDATA\Programs\Inno Setup *", "C:\Program Files\Inno Setup *", "C:\Program Files (x86)\Inno Setup *" `
+            -Filter "ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build portable zip and Windows installer (.exe)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python release/build_release.py --ci-viewer
+
+      - name: Upload installer and portable zip artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deadlock-Modding-Studio-Windows
+          path: |
+            release/out/*.exe
+            release/out/*.zip
+            release/out/checksums.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/out/*.exe
+            release/out/*.zip
+            release/out/checksums.txt

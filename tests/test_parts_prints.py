@@ -1,0 +1,25 @@
+from parts_base import *
+import surface_print
+go("Billy"); w.show_page("models"); pump(.3)
+x,y=vp.width()/2,vp.height()*.47; click(x,y); idle(w); pn.add_picture(str(T/"logo.png"),vp.look_at(x,y)); idle(w); pn._change(color={"hue":120.0}); idle(w)
+pn.tool.setCurrent("move",emit=True); p=find(); a0=vp.look_at(*p); drag(*p,60,-40); a1=vp.look_at(p[0]+60,p[1]-40); m=parts()[0].get("move"); r0=pn._rest_point(a1)[0] if a1 and pn._mine(a1) else None
+ok("part follows the mouse",r0 is not None and np.linalg.norm(r0-a0["point"])<2.0,(m,a0["point"].round(1),r0)); shot(w,"p1_partmoved")
+pn.tool.setCurrent("",emit=True); q=pn.part["prints"][0]; before=list(q["at"]); vp.repaint(); c=pn._skin()[0]
+pn.pplace["move",2].setValue(3.5); pn._print_placed(("move",2)); pn._commit(); idle(w)
+ok("picture move slider",parts()[0]["prints"][0].get("move")==[0.0,0.0,3.5] and np.allclose(surface_print.spot(parts()[0]["prints"][0]),np.array(before)+[0,0,3.5]),parts()[0]["prints"][0].get("move"))
+pn.pplace["turn",2].setValue(25.0); pn._print_placed(("turn",2)); pn._commit(); idle(w)
+ok("picture rot slider",parts()[0]["prints"][0].get("rot")==[0.0,0.0,25.0] and not np.allclose(surface_print.basis(parts()[0]["prints"][0])[2],parts()[0]["prints"][0]["normal"]),parts()[0]["prints"][0].get("rot"))
+pn.pplace["size",3].setValue(1.5); pn._print_placed(("size",3)); pn._commit(); idle(w)
+ok("picture size slider",np.allclose(parts()[0]["prints"][0].get("size"),[1.5,1.5,1.5]) and np.isclose(pn.pplace["size",1].value(),1.5),parts()[0]["prints"][0].get("size"))
+pn.ptool.setCurrent("move",emit=True); ok("ptool clears tool",pn.tool.current()==""); p=find(); drag(*p,30,-20); idle(w)
+ok("picture ptool drag moves",parts()[0]["prints"][0].get("move")!=[0.0,0.0,3.5],parts()[0]["prints"][0].get("move"))
+pn.ptool.setCurrent("turn",emit=True); p=find(); drag(*p,30,10); idle(w)
+ok("picture ptool drag turns",parts()[0]["prints"][0].get("rot")!=[0.0,0.0,25.0],parts()[0]["prints"][0].get("rot"))
+pn.ptool.setCurrent("size",emit=True); p=find(); drag(*p,25,-15); idle(w)
+ok("picture ptool drag sizes",not np.allclose(parts()[0]["prints"][0].get("size"),[1.5,1.5,1.5]),parts()[0]["prints"][0].get("size"))
+m_q=surface_print.mirrored(parts()[0]["prints"][0]); ok("mirrored keeps move and rot",m_q["move"][1]==-parts()[0]["prints"][0]["move"][1] and m_q["rot"][0]==-parts()[0]["prints"][0]["rot"][0],(m_q.get("move"),m_q.get("rot")))
+pn._refit(); idle(w); ok("refit clears move, rot, size",not any(k in parts()[0]["prints"][0] for k in ("move","rot","size")),parts()[0]["prints"][0])
+pn.ptool.setCurrent("",emit=True); pn.tool.setCurrent("size",emit=True); p=find(); drag(*p,40,-20); ok("part resized",(parts()[0].get("size") or [1])[0]>1.05,parts()[0].get("size")); pn.tool.setCurrent("turn",emit=True); p=find(); drag(*p,40,0); ok("part turned",bool(parts()[0].get("turn")),parts()[0].get("turn")); shot(w,"p1_turned")
+pn._switch(parts()[0]["id"],False); idle(w); ok("switched off",parts()[0].get("on") is False); shot(w,"p1_off"); pn._switch(parts()[0]["id"],True); idle(w); ok("on",parts()[0].get("on",True))
+pn._reset(); idle(w); ok("reset empties the project",not ed(),ed()); ok("still picked",pn.part is not None)
+end()

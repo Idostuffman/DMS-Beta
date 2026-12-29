@@ -1,0 +1,582 @@
+[
+ {
+  "id": "not_there",
+  "title": "My mod doesn't show up in the game",
+  "symptoms": [
+   "mod not showing",
+   "mod doesn't load",
+   "nothing changed in game",
+   "mod not working",
+   "can't see my skin",
+   "mod is missing"
+  ],
+  "causes": [
+   "The mod is not in the folder, is turned off, or has a name Deadlock overlooks.",
+   "A game update took out the line that lets Deadlock load mods.",
+   "Another mod changes the same thing and wins.",
+   "Deadlock was open. It reads mods only while it starts."
+  ],
+  "checks": [
+   "placed",
+   "loads",
+   "names",
+   "hidden",
+   "running",
+   "strangers"
+  ],
+  "steps": [
+   {
+    "ask": "Are you looking at a change of another hero, or at one that is unticked in your list?",
+    "yes": "Pick that hero in the Sandbox, or tick the change and build again."
+   },
+   {
+    "ask": "Is it a taunt, and are you on one of Valve's servers?",
+    "yes": "Taunts only work where your PC hosts the game: Hideout, Sandbox, bot matches and lobbies you host."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/mods-not-loading",
+   "https://wiki.divineskins.gg/en/docs/deadlock/basics/how-mods-work",
+   "https://wiki.divineskins.gg/en/docs/deadlock/basics/test-your-mod"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "can't load mods|does(n't| not) load mods|addons"
+ },
+ {
+  "id": "hidden_mod",
+  "title": "Another mod hides my change",
+  "symptoms": [
+   "other mod wins",
+   "two mods conflict",
+   "old skin still there",
+   "wrong skin shows"
+  ],
+  "causes": [
+   "Both mods change the same file. Deadlock takes the one with the lower number."
+  ],
+  "checks": [
+   "hidden",
+   "placed"
+  ],
+  "steps": [],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/basics/pack-a-vpk"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "source_missing",
+  "title": "\"Source file is missing\" or \"read-only\"",
+  "symptoms": [
+   "source file is missing",
+   "read-only",
+   "read only",
+   "can't edit the file",
+   "file is locked",
+   "vmdl_c"
+  ],
+  "causes": [
+   "You opened a finished file of the game. Those end in _c and can't be changed directly.",
+   "A file your mod needs was moved or deleted."
+  ],
+  "checks": [
+   "sources"
+  ],
+  "steps": [
+   {
+    "ask": "Did you open a file whose name ends in _c in one of Valve's tools?",
+    "yes": "Such a file has to be unpacked first. The studio does that for you: pick the hero in the main window and change it there. It works on a copy in your mod."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/basics/file-types",
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/creator-errors"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "needs files that are gone|(picture|file|sound) .*(is|was) (missing|gone)|not where it was"
+ },
+ {
+  "id": "dmx",
+  "title": "A DMX file can't be found",
+  "symptoms": [
+   "can't find my dmx",
+   "dmx not found",
+   "dmx can't be located",
+   "mesh file missing"
+  ],
+  "causes": [
+   "The file is outside the folder where the compiler looks.",
+   "The model names an old place of the file."
+  ],
+  "checks": [
+   "sources",
+   "disk",
+   "programs"
+  ],
+  "steps": [
+   {
+    "ask": "Are you compiling by hand in Valve's tools?",
+    "yes": "Put the DMX below the content folder of your own addon, and write its path from there, with forward slashes."
+   },
+   {
+    "ask": "Did the studio say this while building?",
+    "yes": "Import the model again on the Body and clothes page. The studio then writes the file and its path anew."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/creator-errors",
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/prop-swap"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "shape .*(missing|damaged)|dmx"
+ },
+ {
+  "id": "protected",
+  "title": "\"Directory is protected\" or \"access denied\"",
+  "symptoms": [
+   "directory is protected",
+   "access denied",
+   "permission denied",
+   "can't save",
+   "no permission",
+   "can't write"
+  ],
+  "causes": [
+   "It is the folder of the game itself, and Valve's tools keep it shut.",
+   "No addon was chosen in the tools.",
+   "Windows or an antivirus program keeps the studio out."
+  ],
+  "checks": [
+   "programs",
+   "disk",
+   "running"
+  ],
+  "steps": [
+   {
+    "ask": "Do you see this in Valve's tools?",
+    "yes": "Choose or make an addon of your own when they start. Never save into the folders content/citadel or game/citadel."
+   },
+   {
+    "ask": "Is the folder below \"Program Files\", or does an antivirus program watch it?",
+    "yes": "Choose a folder in your own documents, or allow the studio in the antivirus program."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/creator-errors",
+   "https://wiki.divineskins.gg/en/docs/deadlock/getting-started/creator-setup"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "antivirus|keeps the studio out|another program (is using|holds)|can't write|not write"
+ },
+ {
+  "id": "red",
+  "title": "The model is solid red",
+  "symptoms": [
+   "model is red",
+   "red model",
+   "solid red",
+   "bright red",
+   "material missing"
+  ],
+  "causes": [
+   "A part of the model has no material, or one whose name the game doesn't find."
+  ],
+  "checks": [
+   "models",
+   "sources"
+  ],
+  "steps": [
+   {
+    "ask": "Is only one part red?",
+    "yes": "Click that part on the Body and clothes page and give it a colour or a picture."
+   },
+   {
+    "ask": "Did you make the model yourself?",
+    "yes": "Give every part a material in your 3D program, with a simple name. Names that end in .001 are a common reason. Then import it again."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/model-problems",
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/hero-swap-modeldoc"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "has no material|solid red|material .*(missing|damaged)"
+ },
+ {
+  "id": "modeldoc",
+  "title": "ModelDoc crashes when it opens a hero",
+  "symptoms": [
+   "modeldoc crashes",
+   "modeldoc closes",
+   "tools crash",
+   "crash opening vmdl"
+  ],
+  "causes": [
+   "The unpacked hero has blocks for the new animations that this ModelDoc can't read.",
+   "Helper bones for cloth, with _cloth_ in their name, were left over from unpacking."
+  ],
+  "checks": [
+   "programs",
+   "tools_open"
+  ],
+  "steps": [
+   {
+    "ask": "Do you need ModelDoc at all?",
+    "yes": "For most changes you don't. The studio writes the model by itself and leaves the game's animations and camera points in place."
+   },
+   {
+    "ask": "Do you want to go on in ModelDoc?",
+    "yes": "Make a copy of the .vmdl first. In the copy take out the blocks NmSkeletonList and AnimGraph2List, and the bones with _cloth_ in their name. They have to go back in before you compile, or the hero stands stiff."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/game-crashes",
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/hero-swap-modeldoc"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "apose",
+  "title": "The hero stands stiff with its arms out",
+  "symptoms": [
+   "a-pose",
+   "a pose",
+   "t-pose",
+   "t pose",
+   "arms out",
+   "not moving",
+   "no animation",
+   "hero is stiff"
+  ],
+  "causes": [
+   "The model lost its link to the hero's animations.",
+   "Another mod brings an old skeleton along."
+  ],
+  "checks": [
+   "models",
+   "hidden",
+   "placed"
+  ],
+  "steps": [
+   {
+    "ask": "Did you add a finished mod from somebody else?",
+    "yes": "Untick it in your list and try again. If the hero moves then, that mod is older than your game. Look for a new version of it."
+   },
+   {
+    "ask": "Did you rename or delete bones in your 3D program?",
+    "yes": "Bones have to keep the names of the game. Take the hero out again with \"Open in Blender\" and work on that file."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/model-problems",
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/hero-swap-compile"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "A-pose|connection to the game's animations|links? to (its|the) animations|stands? (stiff|still)"
+ },
+ {
+  "id": "cloth_still",
+  "title": "Cloth doesn't move",
+  "symptoms": [
+   "skirt doesn't move",
+   "cloth doesn't move",
+   "coat is stiff",
+   "hair doesn't move",
+   "cape stiff"
+  ],
+  "causes": [
+   "The part was not set to swing.",
+   "Made by hand: the bones of the proxy cloth were not added to the visible mesh."
+  ],
+  "checks": [
+   "swings",
+   "models"
+  ],
+  "steps": [
+   {
+    "ask": "Does \"Show it walking\" on the Body and clothes page show it swing?",
+    "yes": "Then the mod in the game is an older one. Build it again."
+   },
+   {
+    "ask": "Did you make the cloth yourself in ModelDoc?",
+    "yes": "Select the proxy mesh there and switch on the option that adds its bones to the render mesh."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/cloth"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "cloth_clips",
+  "title": "Cloth goes through the legs",
+  "symptoms": [
+   "cloth clips",
+   "clipping",
+   "skirt goes through legs",
+   "legs through skirt",
+   "coat goes into body"
+  ],
+  "causes": [
+   "The body that the cloth bumps into is too thin.",
+   "Inner and outer side of the cloth follow different bones."
+  ],
+  "checks": [
+   "swings"
+  ],
+  "steps": [
+   {
+    "ask": "Is it a part you set to swing in the studio?",
+    "yes": "Click it, move \"How loose\" toward Firm, and press \"Show it walking\". For a skirt, \"Held at\" should say \"Its top edge\"."
+   },
+   {
+    "ask": "Did you make it yourself?",
+    "yes": "Give both sides of the cloth the same weights. In ModelDoc, make the collision radius of the legs a little larger."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/cloth"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "newer_blend",
+  "title": "A .blend file won't open",
+  "symptoms": [
+   "blend won't open",
+   "blender file error",
+   "newer blender",
+   "can't import blend",
+   "unsupported blend"
+  ],
+  "causes": [
+   "The file was saved in a newer Blender than the one the studio uses."
+  ],
+  "checks": [
+   "blender"
+  ],
+  "steps": [
+   {
+    "ask": "Do you have the newer Blender on this PC?",
+    "yes": "Choose it in the setup."
+   },
+   {
+    "ask": "Did somebody else make the file?",
+    "yes": "Ask them for a GLB, FBX or DMX instead. The studio reads those without that problem."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/hero-swap-blender"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": "newer blender|blender .*(can't open|could not (open|read))"
+ },
+ {
+  "id": "unrecognized",
+  "title": "Deadlock Mod Manager says \"Unrecognized mod files found\"",
+  "symptoms": [
+   "unrecognized mod files",
+   "unknown vpk",
+   "mod manager doesn't know"
+  ],
+  "causes": [
+   "A .vpk was copied into the addons folder by hand."
+  ],
+  "checks": [
+   "strangers"
+  ],
+  "steps": [
+   {
+    "ask": "Do you still need that mod?",
+    "yes": "Move the file out of the folder to a place of your own. Then add it in Deadlock Mod Manager: Mods Library, Add Local Mod."
+   }
+  ],
+  "links": [
+   "https://docs.deadlockmods.app/using-mod-manager/library"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "note": "The studio doesn't touch that folder while Deadlock Mod Manager looks after it.",
+  "says": ""
+ },
+ {
+  "id": "wrong_hero",
+  "title": "The mod is under the wrong hero in Deadlock Mod Manager",
+  "symptoms": [
+   "wrong hero",
+   "wrong category",
+   "under other hero",
+   "hero not detected"
+  ],
+  "causes": [
+   "The title names no hero, several heroes, or the hero is spelled differently."
+  ],
+  "checks": [
+   "title"
+  ],
+  "steps": [],
+  "links": [
+   "https://docs.deadlockmods.app/using-mod-manager/library",
+   "https://wiki.divineskins.gg/en/docs/deadlock/basics/hero-codenames"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "matchmaking",
+  "title": "I can't start a match",
+  "symptoms": [
+   "matchmaking won't start",
+   "can't queue",
+   "unable to enter matchmaking",
+   "tools mode",
+   "unsupported changes",
+   "can't find match"
+  ],
+  "causes": [
+   "Valve's creator tools are open, on your PC or on that of somebody in your party.",
+   "Parts of the file gameinfo.gi were changed that have nothing to do with mods."
+  ],
+  "checks": [
+   "tools_open",
+   "matches"
+  ],
+  "steps": [
+   {
+    "ask": "Are you in a party?",
+    "yes": "Ask everybody to close the tools and to look at their gameinfo.gi. One person is enough to stop all."
+   },
+   {
+    "ask": "Do you use a changed map, or a file for better performance?",
+    "yes": "Take it out, let Steam check the game's files, and start Deadlock again."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/game-crashes",
+   "https://wiki.divineskins.gg/en/docs/deadlock/getting-started/stay-safe"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "note": "Valve has published no rules for mods in Deadlock, so using them is at your own risk.",
+  "says": ""
+ },
+ {
+  "id": "crash_start",
+  "title": "Deadlock closes or shows an error when it starts",
+  "symptoms": [
+   "game crashes",
+   "crash on startup",
+   "failed to parse keyvalues",
+   "unable to read default keybinding",
+   "error parsing kv3",
+   "deadlock won't start"
+  ],
+  "causes": [
+   "The file gameinfo.gi was changed by hand and has a mistake.",
+   "A mod is older than the last game update."
+  ],
+  "checks": [
+   "loads",
+   "names",
+   "placed"
+  ],
+  "steps": [
+   {
+    "ask": "Does it also happen with all mods turned off?",
+    "yes": "Then it is not a mod. Let Steam check the game: right-click Deadlock, Properties, Installed Files, Verify."
+   },
+   {
+    "ask": "Does it start with the mods off?",
+    "yes": "Turn them on one after the other. The one that brings the error back needs a new version."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/errors/game-crashes",
+   "https://wiki.divineskins.gg/en/docs/deadlock/publishing/update-after-a-patch"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "hud_update",
+  "title": "The HUD is broken after a game update",
+  "symptoms": [
+   "hud broken",
+   "unable to find child",
+   "layout file",
+   "hud missing",
+   "hud after update"
+  ],
+  "causes": [
+   "The mod still has the old layout of the screen."
+  ],
+  "checks": [
+   "placed",
+   "hidden"
+  ],
+  "steps": [
+   {
+    "ask": "Is it your own mod from the studio?",
+    "yes": "Open the HUD window once, look whether it is right, and build again. It reads the new layout from your game."
+   },
+   {
+    "ask": "Is it somebody else's mod?",
+    "yes": "Turn it off until there is a new version."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/ui/restyle-hud",
+   "https://docs.deadlockmods.app/using-mod-manager/fixing-mods-after-updates"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ },
+ {
+  "id": "camera",
+  "title": "The hero is at the wrong place in the menu picture",
+  "symptoms": [
+   "camera wrong",
+   "portrait camera",
+   "hero cut off in menu",
+   "hero too low in shop"
+  ],
+  "causes": [
+   "The skin was made before the update of October 2026, which moved the camera points."
+  ],
+  "checks": [
+   "models",
+   "placed"
+  ],
+  "steps": [
+   {
+    "ask": "Is it your own mod?",
+    "yes": "Build it again. The studio takes the camera points from your game."
+   }
+  ],
+  "links": [
+   "https://wiki.divineskins.gg/en/docs/deadlock/models/hero-swap-attachments",
+   "https://wiki.divineskins.gg/en/docs/deadlock/publishing/update-after-a-patch"
+  ],
+  "tested_build": 6965,
+  "last_checked": "2026-12-28",
+  "says": ""
+ }
+]

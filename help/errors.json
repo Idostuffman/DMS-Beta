@@ -1,0 +1,68 @@
+[
+ {
+  "match": "WinError 32|WinError 33|used by another process",
+  "what": "Another program is using a file that the studio needs.",
+  "then": "Close Deadlock, mod managers and Blender, then do it again.",
+  "problem": "protected"
+ },
+ {
+  "match": "PermissionError|WinError 5\\b|Errno 13|Access is denied",
+  "what": "Windows doesn't let the studio into a file or folder.",
+  "then": "Close programs that may use it. If an antivirus program runs, allow the studio in it.",
+  "problem": "protected"
+ },
+ {
+  "match": "Errno 28|WinError 112|No space left",
+  "what": "The disk is full.",
+  "then": "Make some room, then do it again. \"Clear Now\" in Settings clears the working files.",
+  "problem": ""
+ },
+ {
+  "match": "WinError 206|WinError 111|File ?name too long",
+  "what": "The name of a folder and file together is too long for Windows.",
+  "then": "Move the file into a folder with a short name, such as one on the desktop, and choose it again.",
+  "problem": ""
+ },
+ {
+  "match": "WinError 1225|WinError 225|virus",
+  "what": "An antivirus program stopped the studio.",
+  "then": "Allow the studio's folder in the antivirus program, then do it again.",
+  "problem": "protected"
+ },
+ {
+  "match": "FileNotFoundError|WinError 2\\b|WinError 3\\b|Errno 2\\b",
+  "what": "A file is not where it was.",
+  "then": "If you moved or deleted it, put it back or choose it again. An antivirus program can also take files away.",
+  "problem": "source_missing"
+ },
+ {
+  "match": "MemoryError|out of memory|bad allocation",
+  "what": "The PC ran out of memory.",
+  "then": "Close other large programs, then do it again. A smaller model or picture helps too.",
+  "problem": ""
+ },
+ {
+  "match": "JSONDecodeError|UnicodeDecodeError",
+  "what": "A file can't be read. It is damaged, or it is not what its name says.",
+  "then": "Choose another copy of it. If it is your own mod, the studio offers its earlier states when you open it.",
+  "problem": ""
+ },
+ {
+  "match": "UnidentifiedImageError|image file is truncated|cannot identify image",
+  "what": "The picture can't be read. It is damaged, or it is of a kind the studio doesn't know.",
+  "then": "Open it in a paint program, save it as PNG, and choose that one.",
+  "problem": ""
+ },
+ {
+  "match": "TimeoutExpired|timed out",
+  "what": "A program that helps the studio didn't answer in time.",
+  "then": "Close other large programs and do it again.",
+  "problem": ""
+ },
+ {
+  "match": "BadZipFile|zlib.error",
+  "what": "The zip is damaged. Most likely the download was cut off.",
+  "then": "Download it once more.",
+  "problem": ""
+ }
+]

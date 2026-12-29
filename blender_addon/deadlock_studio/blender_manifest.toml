@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "deadlock_studio"
+version = "1.6.0"
+name = "Deadlock Modding Studio"
+tagline = "Load heroes, change the light of a map, send your model"
+maintainer = "Deadlock Modding Studio"
+type = "add-on"
+tags = ["3D View", "Import-Export"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Reads and writes files in the studio's own folder"

@@ -1,0 +1,63 @@
+[
+ {
+  "id": "who_sees",
+  "title": "Who can see this?",
+  "also": [
+   "other players",
+   "can others see my mod",
+   "client side",
+   "multiplayer",
+   "valve servers",
+   "online",
+   "ban",
+   "safe",
+   "risk"
+  ],
+  "sections": [
+   {
+    "head": "On your screen",
+    "text": "Skins, models, sounds, pictures, the HUD and the light show only on your own screen. Other players see the game as it always is."
+   },
+   {
+    "head": "Taunts",
+    "text": "Taunts only work where your PC hosts the game: Hideout, Sandbox, bot matches and lobbies you host. They don't work on Valve's servers."
+   },
+   {
+    "head": "At your own risk",
+    "text": "Valve has published no rules for mods in Deadlock, so using them is at your own risk."
+   }
+  ]
+ },
+ {
+  "id": "cloth_preview",
+  "title": "Why cloth can look different in the preview",
+  "also": [
+   "cloth",
+   "clip",
+   "clipping",
+   "poke through",
+   "rubikon",
+   "preview",
+   "skirt",
+   "scarf",
+   "coat",
+   "collar",
+   "belly",
+   "rem",
+   "holliday",
+   "apollo",
+   "simulation",
+   "physics"
+  ],
+  "sections": [
+   {
+    "head": "Preview vs. in-game cloth",
+    "text": "When you build and install a mod into Deadlock, the game runs Valve's own native C++ Rubikon cloth engine — not the Studio's lightweight preview solver. Small close-up poke-throughs in the 3D viewport (such as a belly patch, collar edge, or coat hem clipping slightly while moving) do not mean your exported mod is broken in-game."
+   },
+   {
+    "head": "What gets exported",
+    "text": "Your built mod keeps Deadlock's original cloth simulation data intact (or applies your own cloth settings on custom parts), so Deadlock handles cloth collisions natively once you load into the game."
+   }
+  ]
+ }
+]
