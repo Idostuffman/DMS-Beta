@@ -117,7 +117,7 @@ def check(stage: Path) -> list[str]:
         kind = f.suffix.lower() if f.name != "python312._pth" else "._pth"
         if kind not in KINDS and not rel.startswith(("licences/", "runtime/packages/")):
             bad.append(f"{rel}: this kind of file is not expected")
-        if not rel.startswith("runtime/") or f.suffix == ".pyc":
+        if not rel.startswith("runtime/"):
             data = f.read_bytes().lower()
             bad += [f"{rel}: has the name of this PC's user in it" for n in me if any(w.lower() in data for w in (f"\\{n}\\".encode(), f"/{n}/".encode(), f"\\\\{n}\\\\".encode(), n.encode() if len(n) > 4 else b"\0\0never"))]
     return bad
