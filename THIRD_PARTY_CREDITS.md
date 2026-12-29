@@ -63,4 +63,4 @@ Full license texts are stored in [release/licences/](release/licences/):
 
 ---
 ## Thank yous
-Like I said at the very beginning, this project would be nothing without the hardwork of the Source Community, please send all these lovely people lots of love and support. I know most people don't read this, but danke fürs lesen and letting me waste your time!!!
+Like I said at the very beginning, this project would be nothing without the hard work of the Source Community, please send all these lovely people lots of love and support. I know most people don't read this, but danke fürs lesen and letting me waste your time!!!
